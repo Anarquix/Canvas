@@ -12,7 +12,9 @@ Ramo `anarquix-1.21.10` (o `main` acompanha o original). O que muda em relação
 - `config.yml`: `metrics: false` por omissão;
 - `gradle.properties`: `org.gradle.parallel=false` (pouca RAM no servidor);
 - letras com acento (`AccentedFont`, tabela do `accented.png` do jogo) nas fontes de texto da Canvas: sem isto o
-  texto em português (ç, á, õ) caía na fonte normal, presa à grelha de 9 px, e desalinhava.
+  texto em português (ç, á, õ) caía na fonte normal, presa à grelha de 9 px, e desalinhava;
+- skin `anarquix` (`AnarquixSkins`) para os temas cujo id começa por "anarquix": cantos arredondados, contorno fino,
+  brilho em cima, relevo nos botões, interruptor em pílula. Os outros temas ficam com o OreUI.
 
 Compilar (precisa de JDK 21+): `./gradlew :canvas-paper:shadowJar` → `canvas-paper/build/libs/Canvas-*.jar`.
 Nos plugins Anarquix (Maven): JitPack, `com.github.Anarquix.Canvas:canvas-paper:<tag>` (scope `provided`), e

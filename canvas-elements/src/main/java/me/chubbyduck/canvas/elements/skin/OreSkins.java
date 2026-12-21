@@ -27,6 +27,9 @@ public final class OreSkins {
      */
     public static NineSlicePainter button(final Variant variant) {
         return theme -> {
+            if (AnarquixSkins.applies(theme)) {
+                return AnarquixSkins.button(theme, variant);
+            }
             final Theme.Palette palette = theme.palette();
             final PixelCanvas pixels = PixelCanvas.canvas(5, 7);
             switch (variant) {
@@ -69,6 +72,9 @@ public final class OreSkins {
      */
     public static NineSlicePainter panel() {
         return theme -> {
+            if (AnarquixSkins.applies(theme)) {
+                return AnarquixSkins.panel(theme);
+            }
             final Theme.Palette palette = theme.palette();
             final PixelCanvas pixels = PixelCanvas.canvas(5, 7)
                 .fill(palette.surface())
@@ -88,6 +94,9 @@ public final class OreSkins {
      */
     public static NineSlicePainter panelHeader() {
         return theme -> {
+            if (AnarquixSkins.applies(theme)) {
+                return AnarquixSkins.panelHeader(theme);
+            }
             final Theme.Palette palette = theme.palette();
             final PixelCanvas pixels = PixelCanvas.canvas(5, 5)
                 .fill(palette.header())
@@ -108,6 +117,9 @@ public final class OreSkins {
      */
     public static NineSlicePainter sunken() {
         return theme -> {
+            if (AnarquixSkins.applies(theme)) {
+                return AnarquixSkins.sunken(theme);
+            }
             final Theme.Palette palette = theme.palette();
             final PixelCanvas pixels = PixelCanvas.canvas(5, 5)
                 .fill(palette.surfaceSunken())
@@ -123,6 +135,9 @@ public final class OreSkins {
      */
     public static NineSlicePainter sunkenAccent() {
         return theme -> {
+            if (AnarquixSkins.applies(theme)) {
+                return AnarquixSkins.sunkenAccent(theme);
+            }
             final Theme.Palette palette = theme.palette();
             final PixelCanvas pixels = PixelCanvas.canvas(5, 5)
                 .fill(palette.accent())
@@ -165,6 +180,9 @@ public final class OreSkins {
      */
     public static Painter toggle(final boolean on) {
         return theme -> {
+            if (AnarquixSkins.applies(theme)) {
+                return AnarquixSkins.toggle(theme, on);
+            }
             final Theme.Palette palette = theme.palette();
             final PixelCanvas pixels = PixelCanvas.canvas(28, 14);
             if (on) {
