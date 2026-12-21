@@ -9,7 +9,8 @@ Ramo `anarquix-1.21.10` (o `main` acompanha o original). O que muda em relação
 - `build.gradle.kts`: `options.release.set(21)`;
 - `AssetRegistrar`: `_ ->` (Java 22+) passa a `ignored ->`;
 - `plugin.yml` (canvas-paper e kitchensink): `api-version: '1.21.10'`;
-- `config.yml`: `metrics: false` por omissão.
+- `config.yml`: `metrics: false` por omissão;
+- `gradle.properties`: `org.gradle.parallel=false` (pouca RAM no servidor).
 
 Compilar (precisa de JDK 21+): `./gradlew :canvas-paper:shadowJar` → `canvas-paper/build/libs/Canvas-*.jar`.
 Nos plugins Anarquix (Maven): JitPack, `com.github.Anarquix.Canvas:canvas-paper:<tag>` (scope `provided`), e
