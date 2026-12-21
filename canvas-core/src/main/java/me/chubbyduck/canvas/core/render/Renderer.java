@@ -381,6 +381,11 @@ public class Renderer {
             this.footers.add(action);
         }
 
+        @Override
+        public void pixels(final int x, final int y, final int width, final int rgb) {
+            this.bar(x, y, width, rgb);
+        }
+
         private void bar(final int x, final int y, final int width, final int rgb) {
             final int left = Math.max(0, x);
             final int right = Math.min(this.canvas.right(), x + width);

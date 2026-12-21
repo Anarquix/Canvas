@@ -71,8 +71,9 @@ public class GlyphCompiler {
             for (int row = emission.row; row <= emission.bottomRow; row++) {
                 byRow.get(row).add(emission);
             }
-            if (emission.bottomRow > emission.row) {
-                tallRows[emission.bottomRow] = true;
+            // Anarquix: every row a tall piece reaches, not only its last one (a 16 px icon can touch three rows).
+            for (int row = emission.row + 1; row <= emission.bottomRow; row++) {
+                tallRows[row] = true;
             }
         }
         for (final List<Emit> bucket : byRow) {

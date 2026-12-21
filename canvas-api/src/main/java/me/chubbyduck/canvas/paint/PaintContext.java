@@ -60,6 +60,11 @@ public interface PaintContext {
     Size spriteSize(Sprite sprite);
 
     /**
+     * Anarquix: a solid line one pixel tall, in an RGB color (for pixel art such as player faces).
+     */
+    void pixels(int x, int y, int width, int rgb);
+
+    /**
      * Makes a rectangle clickable.
      */
     void hit(Rect rect, Runnable onClick, @Nullable Component tooltip);
