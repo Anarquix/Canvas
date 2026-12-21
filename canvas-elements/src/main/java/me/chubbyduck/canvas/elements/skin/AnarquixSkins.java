@@ -23,6 +23,7 @@ public final class AnarquixSkins {
     static final int GOLD = 0xFFE0A526;
     static final int PURPLE = 0xFF7244E0;
     static final int RED = 0xFFC93636;
+    static final int AQUA = 0xFF4FC3EA;
 
     private AnarquixSkins() {
     }
@@ -102,6 +103,7 @@ public final class AnarquixSkins {
             case TOP_GREEN -> topLine(p, GREEN);
             case TOP_PURPLE -> topLine(p, PURPLE);
             case TOP_RED -> topLine(p, RED);
+            case TOP_AQUA -> topLine(p, AQUA);
             case SLOT -> framed(p.surfaceSunken(), OreSkins.darken(p.surfaceSunken(), 0.25f), p.outline());
             case TAG_GREEN -> boxed(0xFF2C6A21, 0xFF5BC046);
             case TAG_GOLD -> boxed(0xFF4A3A10, GOLD);
