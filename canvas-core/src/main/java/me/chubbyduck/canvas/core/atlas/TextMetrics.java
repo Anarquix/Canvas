@@ -86,6 +86,9 @@ public final class TextMetrics {
      * Uses a registered width, known vanilla metrics, or five pixels otherwise.
      */
     public static int advance(final @Nullable Key font, final int codepoint, final boolean bold) {
+        if (font != null && DisplayFont.is(font)) {
+            return DisplayFont.advance(font, codepoint);
+        }
         final Key key = font == null ? DEFAULT_FONT : font;
         final Map<Integer, Integer> overrides = CUSTOM_ADVANCES.get(key);
         final Integer registered = overrides == null ? null : overrides.get(codepoint);
@@ -106,6 +109,9 @@ public final class TextMetrics {
      * Whether this run needs the native font's baseline instead of an ASCII offset font.
      */
     public static boolean nativeBaseline(final @Nullable Key font, final String text) {
+        if (DisplayFont.is(font)) {
+            return false;
+        }
         return (font != null && !font.equals(DEFAULT_FONT)) || text.codePoints().anyMatch(cp -> !isSupported(cp));
     }
 

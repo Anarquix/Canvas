@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import me.chubbyduck.canvas.core.atlas.DisplayFont;
 import me.chubbyduck.canvas.core.atlas.GlyphAtlas;
 import me.chubbyduck.canvas.pack.PackOptions;
 import org.jspecify.annotations.NullMarked;
@@ -55,6 +56,13 @@ public final class PackWriter {
             files.put("assets/" + PackAtlas.NAMESPACE + "/textures/" + sheet.path(), ImageTools.png(sheet.image()));
         }
 
+        // Anarquix: a letra grossa (títulos, botões e etiquetas)
+        for (final boolean large : new boolean[]{false, true}) {
+            files.put("assets/" + PackAtlas.NAMESPACE + "/textures/font/display" + (large ? "_large" : "") + ".png",
+                ImageTools.png(DisplayFont.image(large)));
+        }
+        final List<String> displayRows = DisplayFont.rows();
+
         final Map<String, Number> spaces = spaceAdvances();
         // Obfuscation chooses random glyphs from the whole font by advance. Keep cursor moves
         // and unshifted fallback glyphs out of this pool; the compiler emits those in other fonts.
@@ -65,6 +73,12 @@ public final class PackWriter {
                 sprites.append(',').append(bitmap(PackAtlas.NAMESPACE + ":" + sheet.path(), GlyphAtlas.ROW, BASELINE - dy, sheet.chars()));
             }
             files.put(font("r" + dy), utf8(sprites.append("]}").toString()));
+            files.put(font("d" + dy), utf8("{\"providers\":[" + space(Map.of(" ", DisplayFont.advance(DisplayFont.SMALL, ' '))) + ","
+                + bitmap(PackAtlas.NAMESPACE + ":font/display.png", DisplayFont.CELL_HEIGHT, BASELINE + DisplayFont.ABOVE - dy,
+                    displayRows) + "]}"));
+            files.put(font("e" + dy), utf8("{\"providers\":[" + space(Map.of(" ", DisplayFont.advance(DisplayFont.LARGE, ' '))) + ","
+                + bitmap(PackAtlas.NAMESPACE + ":font/display_large.png", DisplayFont.CELL_HEIGHT * 2,
+                    BASELINE + DisplayFont.ABOVE * 2 - dy, displayRows) + "]}"));
             files.put(font("t" + dy), utf8("{\"providers\":[" + space(textSpaces) + ","
                 + bitmap(VANILLA_ASCII, TEXT_HEIGHT, BASELINE - dy, ASCII_ROWS) + ","
                 // Anarquix: símbolos (· • ● → ★ ✔...) e letras com acento, pela ordem da fonte do jogo

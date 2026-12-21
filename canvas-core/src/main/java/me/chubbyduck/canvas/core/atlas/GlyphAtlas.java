@@ -20,7 +20,7 @@ public interface GlyphAtlas {
     /**
      * Largest vertical offset a font exists for.
      */
-    int MAX_DY = 26;
+    int MAX_DY = 36;
     /**
      * Number of bar pieces: widths {@code 1, 2, 4 .. 2^(BAR_PIECES-1)}.
      */
@@ -52,6 +52,9 @@ public interface GlyphAtlas {
      * Explicit font keys are supplied by the caller's resource pack and retain their own baseline.
      */
     default Key textFont(final @Nullable Key font, final int dy) {
+        if (font != null && DisplayFont.is(font)) {
+            return DisplayFont.shifted(font, dy);
+        }
         return font == null || font.equals(TextMetrics.DEFAULT_FONT) ? textFont(dy) : font;
     }
 

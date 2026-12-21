@@ -263,7 +263,7 @@ public final class OreSkins {
         return mix(argb, 0xFF000000, amount);
     }
 
-    private static int mix(final int from, final int to, final float amount) {
+    static int mix(final int from, final int to, final float amount) {
         final int alpha = from >>> 24;
         final int red = Math.round(((from >> 16) & 0xFF) * (1 - amount) + ((to >> 16) & 0xFF) * amount);
         final int green = Math.round(((from >> 8) & 0xFF) * (1 - amount) + ((to >> 8) & 0xFF) * amount);

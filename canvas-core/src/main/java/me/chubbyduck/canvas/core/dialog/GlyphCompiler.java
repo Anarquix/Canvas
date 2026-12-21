@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import me.chubbyduck.canvas.core.atlas.ArabicShaper;
+import me.chubbyduck.canvas.core.atlas.DisplayFont;
 import me.chubbyduck.canvas.core.atlas.GlyphAtlas;
 import me.chubbyduck.canvas.core.atlas.StyledText;
 import me.chubbyduck.canvas.core.atlas.TextMetrics;
@@ -298,7 +299,8 @@ public class GlyphCompiler {
         }
         final int reach = nativeFont ? TextMetrics.reach(operation.style().font()) : 0;
         final int bottomRow = Math.min(lineCount - 1, reach > ROW ? row + (reach - 1) / ROW
-            : verticalOffset + TEXT_HEIGHT > ROW ? row + 1 : row);
+            : row + (verticalOffset + (DisplayFont.is(operation.style().font())
+                ? DisplayFont.height(operation.style().font()) : TEXT_HEIGHT) - 1) / ROW);
         final Emit emission = Emit.text(operation.x(), row, bottomRow, verticalOffset, operation.order(), text, operation.style(), advance);
         emission.nativeFont = nativeFont;
         emission.halfPixelPadding = operation.bold() ? TextMetrics.boldHalfPixelPadding(operation.style().font(), text) : 0;

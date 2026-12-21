@@ -79,6 +79,8 @@ public final class AnarquixSkins {
         }
         final PixelCanvas px = PixelCanvas.canvas(7, 9).fill(face)
             .fill(1, 1, 5, 1, light)
+            .fill(1, 2, 1, 4, OreSkins.mix(face, light, 0.45f))
+            .fill(5, 2, 1, 4, OreSkins.mix(face, light, 0.45f))
             .fill(1, 6, 5, 2, dark)
             .outline(p.outline());
         return new NineSliceImage(px.image(), Insets.of(2, 2, 3, 2));
@@ -90,8 +92,8 @@ public final class AnarquixSkins {
     public static NineSliceImage panel(final Theme theme, final Panel.Style style) {
         final Theme.Palette p = theme.palette();
         return switch (style) {
-            case CARD -> boxed(p.surfaceRaised(), p.outlineStrong());
-            case CARD_DIM -> boxed(OreSkins.darken(p.surfaceRaised(), 0.12f), p.rule());
+            case CARD -> framed(p.surfaceRaised(), p.outlineStrong(), p.outline());
+            case CARD_DIM -> framed(OreSkins.darken(p.surfaceRaised(), 0.24f), p.rule(), p.outline());
             case CARD_CURRENT -> stripe(p, GOLD);
             case CARD_NEXT -> stripe(p, GREEN);
             case CARD_RED -> stripe(p, RED);
@@ -100,7 +102,7 @@ public final class AnarquixSkins {
             case TOP_GREEN -> topLine(p, GREEN);
             case TOP_PURPLE -> topLine(p, PURPLE);
             case TOP_RED -> topLine(p, RED);
-            case SLOT -> boxed(p.surfaceSunken(), p.outlineStrong());
+            case SLOT -> framed(p.surfaceSunken(), OreSkins.darken(p.surfaceSunken(), 0.25f), p.outline());
             case TAG_GREEN -> boxed(0xFF2C6A21, 0xFF5BC046);
             case TAG_GOLD -> boxed(0xFF4A3A10, GOLD);
             case TAG_AQUA -> boxed(0xFF4B2A9E, 0xFF9370F0);
@@ -116,11 +118,17 @@ public final class AnarquixSkins {
         return new NineSliceImage(px.image(), Insets.of(1, 1, 1, 1));
     }
 
-    /** Cartão com uma faixa de cor de 2 px à esquerda. */
+    /** Contorno escuro por fora, aresta clara por dentro: o cartão destaca-se do fundo como nos menus de referência. */
+    private static NineSliceImage framed(final int fill, final int edge, final int outline) {
+        final PixelCanvas px = PixelCanvas.canvas(7, 7).fill(fill).outline(1, 1, 5, 5, edge).outline(outline);
+        return new NineSliceImage(px.image(), Insets.of(2, 2, 2, 2));
+    }
+
+    /** Cartão com uma faixa de cor de 3 px à esquerda. */
     private static NineSliceImage stripe(final Theme.Palette p, final int color) {
-        final PixelCanvas px = PixelCanvas.canvas(7, 5).fill(p.surfaceRaised()).outline(p.outlineStrong())
-            .fill(0, 0, 2, 5, color);
-        return new NineSliceImage(px.image(), Insets.of(1, 1, 1, 3));
+        final PixelCanvas px = PixelCanvas.canvas(9, 7).fill(p.surfaceRaised()).outline(1, 1, 7, 5, p.outlineStrong())
+            .outline(p.outline()).fill(1, 1, 3, 5, color).fill(1, 1, 3, 1, OreSkins.mix(color, 0xFFFFFFFF, 0.3f));
+        return new NineSliceImage(px.image(), Insets.of(2, 2, 2, 5));
     }
 
     /** Coluna com uma linha de cor de 2 px em cima. */
