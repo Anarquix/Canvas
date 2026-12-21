@@ -1,0 +1,18 @@
+# Canvas — cópia da Anarquix (Paper 1.21.10)
+
+Cópia de [Chubbyduck1/Canvas](https://github.com/Chubbyduck1/Canvas) (licença MIT, ver `LICENSE`) adaptada ao
+servidor Anarquix Rankup, que corre Paper **1.21.10** com Java 21 (os jogadores entram com clientes 1.21.10 a 26.x
+pelo ViaVersion).
+
+Ramo `anarquix-1.21.10` (o `main` acompanha o original). O que muda em relação ao original:
+- `gradle.properties`: `paperVersion=1.21.10-R0.1-SNAPSHOT`, `adventureVersion=4.25.0`;
+- `build.gradle.kts`: `options.release.set(21)`;
+- `AssetRegistrar`: `_ ->` (Java 22+) passa a `ignored ->`;
+- `plugin.yml` (canvas-paper e kitchensink): `api-version: '1.21.10'`;
+- `config.yml`: `metrics: false` por omissão.
+
+Compilar (precisa de JDK 21+): `./gradlew :canvas-paper:shadowJar` → `canvas-paper/build/libs/Canvas-*.jar`.
+Nos plugins Anarquix (Maven): JitPack, `com.github.Anarquix.Canvas:canvas-paper:<tag>` (scope `provided`), e
+`depend: [Canvas]` no `plugin.yml`.
+
+Para acompanhar o original: `git fetch upstream && git merge upstream/main` neste ramo, compilar e testar.

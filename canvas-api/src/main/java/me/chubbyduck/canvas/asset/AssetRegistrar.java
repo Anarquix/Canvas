@@ -20,7 +20,7 @@ public interface AssetRegistrar {
      * A fixed image that is the same in every theme.
      */
     default Sprite registerImage(Key key, BufferedImage image) {
-        return this.registerSprite(key, _ -> image);
+        return this.registerSprite(key, ignored -> image);
     }
 
     /**

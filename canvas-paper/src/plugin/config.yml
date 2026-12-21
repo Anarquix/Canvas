@@ -3,4 +3,4 @@
 require-pack: false
 
 # Anonymous usage statistics on bstats.org.
-metrics: true
+metrics: false
