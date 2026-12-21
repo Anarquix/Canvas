@@ -29,6 +29,9 @@ public class Button extends Node {
     private static NineSlice selectedSkin;
     @SuppressWarnings("NullAway.Init") // set by register() at pack build
     private static NineSlice disabledSkin;
+    @SuppressWarnings("NullAway.Init")
+    private static NineSlice dangerSkin;
+    private final boolean danger;
     private final @Nullable Component label;
     private final @Nullable Sprite icon;
     private final Runnable onClick;
@@ -49,6 +52,7 @@ public class Button extends Node {
         this.disabled = builder.disabled;
         this.tooltip = builder.tooltip;
         this.minWidth = builder.minWidth;
+        this.danger = builder.danger;
     }
 
     public static Builder builder() {
@@ -89,6 +93,7 @@ public class Button extends Node {
         normalSkin = assets.registerNineSlice(Key.key("canvas", "button/normal"), OreSkins.button(Variant.NORMAL));
         selectedSkin = assets.registerNineSlice(Key.key("canvas", "button/selected"), OreSkins.button(Variant.SELECTED));
         disabledSkin = assets.registerNineSlice(Key.key("canvas", "button/disabled"), OreSkins.button(Variant.DISABLED));
+        dangerSkin = assets.registerNineSlice(Key.key("canvas", "button/danger"), OreSkins.button(Variant.DANGER));
     }
 
     @Override
@@ -107,7 +112,7 @@ public class Button extends Node {
     @Override
     protected void paint(final PaintContext context) {
         final Rect rect = context.rect();
-        context.nineSlice(skin(this.selected, this.disabled), rect);
+        context.nineSlice(this.danger && !this.disabled ? dangerSkin : skin(this.selected, this.disabled), rect);
 
         final int iconWidth = this.icon == null ? 0 : context.spriteSize(this.icon).width();
         final int textWidth = this.label == null ? 0 : context.textWidth(this.label);
@@ -120,7 +125,8 @@ public class Button extends Node {
             x += iconWidth + (textWidth > 0 ? 4 : 0);
         }
         if (this.label != null) {
-            context.text(this.label, x, rect.y() + OreSkins.buttonContentY(rect.height(), 8), textColor(context, this.selected, this.disabled));
+            context.text(this.label, x, rect.y() + OreSkins.buttonContentY(rect.height(), 8),
+                this.danger && !this.disabled ? 0xFFFFFFFF : textColor(context, this.selected, this.disabled));
         }
         if (!this.disabled) {
             context.hit(rect, this.onClick, this.tooltip);
@@ -145,6 +151,13 @@ public class Button extends Node {
         private boolean disabled;
         private @Nullable Component tooltip;
         private int minWidth;
+        private boolean danger;
+
+        /** Anarquix: botão vermelho (fechar, apagar, sair). */
+        public Builder danger(final boolean danger) {
+            this.danger = danger;
+            return this;
+        }
 
         public Builder label(final @Nullable String label) {
             this.label = label == null ? null : Component.text(label);

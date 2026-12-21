@@ -37,6 +37,12 @@ public class Panel extends Node {
     private static NineSlice bodySkin;
     @SuppressWarnings("NullAway.Init") // set by register() at pack build
     private static NineSlice headerSkin;
+    private static final NineSlice[] STYLE_SKINS = new NineSlice[Style.values().length];
+
+    /** Anarquix: estilos de painel (no tema anarquix cada um tem o seu desenho; nos OreUI, painel ou poço). */
+    public enum Style { PANEL, CARD, CARD_DIM, CARD_CURRENT, CARD_NEXT, SLOT, TAG_GREEN, TAG_GOLD, TAG_AQUA, TAG_GREY, TAG_RED }
+
+    private Style style = Style.PANEL;
     private final @Nullable Component title;
     private final Flex content;
     private final int headerHeight;
@@ -56,6 +62,7 @@ public class Panel extends Node {
             .addAll(builder.children)
             .build();
         this.headerHeight = builder.title == null ? 0 : HEADER_HEIGHT;
+        this.style = builder.style;
     }
 
     public static Builder builder() {
@@ -71,6 +78,10 @@ public class Panel extends Node {
     protected void register(final AssetRegistrar assets) {
         bodySkin = assets.registerNineSlice(Key.key("canvas", "panel/body"), OreSkins.panel());
         headerSkin = assets.registerNineSlice(Key.key("canvas", "panel/header"), OreSkins.panelHeader());
+        for (final Style st : Style.values()) {
+            STYLE_SKINS[st.ordinal()] = st == Style.PANEL ? bodySkin
+                : assets.registerNineSlice(Key.key("canvas", "panel/" + st.name().toLowerCase(java.util.Locale.ROOT)), OreSkins.panel(st));
+        }
     }
 
     @Override
@@ -92,7 +103,7 @@ public class Panel extends Node {
     @Override
     protected void paint(final PaintContext context) {
         final Rect rect = context.rect();
-        context.nineSlice(bodySkin, rect);
+        context.nineSlice(this.style == Style.PANEL ? bodySkin : STYLE_SKINS[this.style.ordinal()], rect);
         if (this.title == null) {
             return;
         }
@@ -121,6 +132,14 @@ public class Panel extends Node {
 
         private final List<NodeLike> children = new ArrayList<>();
         private @Nullable Component title;
+        private Style style = Style.PANEL;
+
+        /** Anarquix: estilo do painel (cartão, poço, etiqueta...). */
+        public Builder style(final Style style) {
+            this.style = style;
+            return this;
+        }
+
         private Insets padding = Insets.all(4);
         private int gap = 6;
 

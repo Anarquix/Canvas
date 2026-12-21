@@ -40,6 +40,10 @@ public final class OreSkins {
                     .fill(1, 3, 3, 1, palette.accentEdge())
                     .fill(1, 4, 3, 2, palette.accentShade())
                     .outline(palette.outline());
+                case DANGER -> pixels.fill(0xFFB83A3A)
+                    .fill(1, 1, 3, 1, 0xFFE06464)
+                    .fill(1, 4, 3, 2, 0xFF7E2222)
+                    .outline(palette.outline());
                 case DISABLED -> pixels.fill(palette.disabled())
                     .fill(1, 4, 3, 2, OreSkins.darken(palette.disabled(), 0.2f))
                     .outline(palette.outline());
@@ -73,7 +77,7 @@ public final class OreSkins {
     public static NineSlicePainter panel() {
         return theme -> {
             if (AnarquixSkins.applies(theme)) {
-                return AnarquixSkins.panel(theme);
+                return AnarquixSkins.panel(theme, me.chubbyduck.canvas.elements.display.Panel.Style.PANEL);
             }
             final Theme.Palette palette = theme.palette();
             final PixelCanvas pixels = PixelCanvas.canvas(5, 7)
@@ -85,6 +89,19 @@ public final class OreSkins {
                 .fill(1, 4, 3, 2, palette.shade())
                 .outline(palette.outline());
             return new NineSliceImage(pixels.image(), Insets.of(2, 2, 4, 2));
+        };
+    }
+
+    /** Anarquix: painel com estilo (cartão, poço, etiqueta...). Nos temas OreUI: o painel ou o poço normais. */
+    public static NineSlicePainter panel(final me.chubbyduck.canvas.elements.display.Panel.Style style) {
+        return theme -> {
+            if (AnarquixSkins.applies(theme)) {
+                return AnarquixSkins.panel(theme, style);
+            }
+            return switch (style) {
+                case SLOT, TAG_GREEN, TAG_GOLD, TAG_AQUA, TAG_GREY, TAG_RED -> sunken().paint(theme);
+                default -> panel().paint(theme);
+            };
         };
     }
 

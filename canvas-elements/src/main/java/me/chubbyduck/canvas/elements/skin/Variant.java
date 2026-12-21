@@ -6,5 +6,7 @@ import org.jspecify.annotations.NullMarked;
 public enum Variant {
     NORMAL,
     SELECTED,
-    DISABLED
+    DISABLED,
+    /** Anarquix: ação perigosa ou fechar (vermelho). */
+    DANGER
 }
