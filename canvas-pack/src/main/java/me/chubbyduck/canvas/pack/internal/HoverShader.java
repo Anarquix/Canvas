@@ -22,17 +22,6 @@ public final class HoverShader {
     public record Variant(int minFormat, int maxFormat, String directory, String name, String vertex, String fragment) {
     }
 
-    public static final List<Variant> VARIANTS = List.of(
-        new Variant(69, 75, "canvas_hover_69", "rendertype_text", legacyVertex(false), legacyFragment()),
-        new Variant(84, 84, "canvas_hover_84", "rendertype_text", legacyVertex(true), legacyFragment()),
-        new Variant(88, 88, "canvas_hover_88", "text", vertex(false, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)"),
-            fragment(false, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)")),
-        new Variant(97, 97, "canvas_hover_97", "text", vertex(true, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)"),
-            fragment(true, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)")),
-        new Variant(104, 104, "canvas_hover_104", "text", vertex(true, "defined(AFFECTED_BY_FOG_AND_LIGHT)"),
-            fragment(true, "defined(AFFECTED_BY_FOG_AND_LIGHT)"))
-    );
-
     private HoverShader() {
     }
 
@@ -98,6 +87,12 @@ public final class HoverShader {
             int bits = int(round(Color.r * 255.0)) * 65536 + int(round(Color.g * 255.0)) * 256 + int(round(Color.b * 255.0));
             vec2 size = vec2(float(glyph / 8), float((glyph %% 8) * 32 + bits %% 32));
             vec2 from = vec2(float(bits / 16384) - 512.0, float((bits / 32) %% 512));
+            if (alpha == %d) {
+                // a caixa da dica: à volta do sítio onde o carácter está (a sombra vai 1 px ao lado, a letra 3 abaixo)
+                hoverRect = vec4(corner * size, size.x, -size.y);
+                vec2 box = Position.xy - corner * %d.0 - vec2(4.0, 7.0) + corner * size;
+                return ProjMat * ModelViewMat * vec4(box, Position.z, 1.0);
+            }
             vec2 gui = vec2(2.0 / ProjMat[0][0], 2.0 / abs(ProjMat[1][1]));
             // Com barra de deslocamento não se sabe onde está o ecrã: não se desenha.
             if (float((alpha - 128) * 4) > gui.y - %d.0) {
@@ -108,7 +103,7 @@ public final class HoverShader {
             return ProjMat * ModelViewMat * vec4(at, Position.z, 1.0);
         }
 
-        """.formatted(HoverFrame.MARK_ALPHA, HoverFrame.MARK_BLUE, HoverFrame.TOP + HoverFrame.BOTTOM, HoverFrame.TOP);
+        """.formatted(HoverFrame.MARK_ALPHA, HoverFrame.MARK_BLUE, HoverFrame.BOX, HoverFrame.CELL, HoverFrame.TOP + HoverFrame.BOTTOM, HoverFrame.TOP);
 
     private static String legacyVertex(final boolean lightmap) {
         return "#version 330\n\n"
@@ -158,6 +153,14 @@ public final class HoverShader {
     /** A moldura: contorno claro de 1 px e um véu claro por dentro. */
     private static final String FRAME = """
         vec4 hoverColor() {
+            if (hoverRect.w < 0.0) {
+                vec2 box = vec2(hoverRect.z, -hoverRect.w);
+                if (hoverRect.y < 1.0) {
+                    return vec4(0.357, 0.753, 0.275, 1.0);
+                }
+                vec2 side = min(hoverRect.xy, box - hoverRect.xy);
+                return min(side.x, side.y) < 1.0 ? vec4(0.29, 0.29, 0.29, 1.0) : vec4(0.086, 0.09, 0.098, 1.0);
+            }
             vec2 edge = min(hoverRect.xy, hoverRect.zw - hoverRect.xy);
             return min(edge.x, edge.y) < 1.0 ? vec4(1.0, 1.0, 1.0, 0.92) : vec4(1.0, 1.0, 1.0, 0.10);
         }
@@ -221,4 +224,16 @@ public final class HoverShader {
     private static String at(final boolean locations, final int location) {
         return locations ? "layout(location = " + location + ") " : "";
     }
+
+    /** No fim: usa os textos de cima, que têm de estar prontos primeiro. */
+    public static final List<Variant> VARIANTS = List.of(
+        new Variant(69, 75, "canvas_hover_69", "rendertype_text", legacyVertex(false), legacyFragment()),
+        new Variant(84, 84, "canvas_hover_84", "rendertype_text", legacyVertex(true), legacyFragment()),
+        new Variant(88, 88, "canvas_hover_88", "text", vertex(false, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)"),
+            fragment(false, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)")),
+        new Variant(97, 97, "canvas_hover_97", "text", vertex(true, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)"),
+            fragment(true, "!defined(IS_GUI) && !defined(IS_SEE_THROUGH)")),
+        new Variant(104, 104, "canvas_hover_104", "text", vertex(true, "defined(AFFECTED_BY_FOG_AND_LIGHT)"),
+            fragment(true, "defined(AFFECTED_BY_FOG_AND_LIGHT)"))
+    );
 }

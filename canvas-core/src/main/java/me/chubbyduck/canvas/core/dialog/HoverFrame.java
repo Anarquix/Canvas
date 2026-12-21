@@ -50,6 +50,28 @@ public final class HoverFrame {
         return tooltips.of(text, mark);
     }
 
+    /** Alfa da sombra que diz ao shader "isto é a caixa da dica" em vez de uma zona do ecrã. */
+    public static final int BOX = 254;
+
+    /**
+     * A caixa da dica desenhada outra vez, por cima da moldura e antes do texto: sem isto a moldura risca as letras.
+     * Vai a seguir à marca e no início da primeira linha; {@code width} x {@code height} é o tamanho do texto.
+     */
+    public static Component box(final int width, final int height) {
+        if (width > 1000 || height > 249) {
+            return Component.empty();
+        }
+        final int h = height + 6;
+        return glyph((width + 6) << 3 | h >> 5, BOX, h & 31);
+    }
+
+    private static Component glyph(final int glyph, final int alpha, final int rgb) {
+        return Component.text(Character.toString(FIRST + glyph) + Character.toString(BACK))
+            .font(FONT)
+            .color(NamedTextColor.WHITE)
+            .shadowColor(ShadowColor.shadowColor(alpha << 24 | rgb));
+    }
+
     /** A marca para {@code rect} num ecrã de {@code width} x {@code height}, ou null se a zona não cabe nos bits. */
     public static @Nullable Component mark(final Rect rect, final int width, final int height) {
         final int x = rect.x() - width / 2 + 512;
@@ -59,9 +81,6 @@ public final class HoverFrame {
         final int glyph = rect.width() << 3 | rect.height() >> 5;
         final int alpha = 128 | (height + 3) / 4;
         final int rgb = x << 14 | rect.y() << 5 | rect.height() & 31;
-        return Component.text(Character.toString(FIRST + glyph) + Character.toString(BACK))
-            .font(FONT)
-            .color(NamedTextColor.WHITE)
-            .shadowColor(ShadowColor.shadowColor(alpha << 24 | rgb));
+        return glyph(glyph, alpha, rgb);
     }
 }
