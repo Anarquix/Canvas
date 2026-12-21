@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import me.chubbyduck.canvas.core.atlas.DisplayFont;
 import me.chubbyduck.canvas.core.atlas.GlyphAtlas;
+import me.chubbyduck.canvas.core.dialog.HoverFrame;
 import me.chubbyduck.canvas.pack.PackOptions;
 import org.jspecify.annotations.NullMarked;
 
@@ -62,6 +63,16 @@ public final class PackWriter {
                 ImageTools.png(DisplayFont.image(large)));
         }
         final List<String> displayRows = DisplayFont.rows();
+
+        // Anarquix: a marca do realce e os shaders que a desenham
+        files.put("assets/" + PackAtlas.NAMESPACE + "/textures/font/hover.png", ImageTools.png(HoverShader.image()));
+        files.put(font("hover"), utf8("{\"providers\":[" + space(Map.of(Character.toString(HoverFrame.BACK), -HoverFrame.CELL - 1)) + ","
+            + bitmap(PackAtlas.NAMESPACE + ":font/hover.png", HoverFrame.CELL, HoverFrame.CELL, HoverShader.rows()) + "]}"));
+        for (final HoverShader.Variant variant : HoverShader.VARIANTS) {
+            final String core = variant.directory() + "/assets/minecraft/shaders/core/" + variant.name();
+            files.put(core + ".vsh", utf8(variant.vertex()));
+            files.put(core + ".fsh", utf8(variant.fragment()));
+        }
 
         final Map<String, Number> spaces = spaceAdvances();
         // Obfuscation chooses random glyphs from the whole font by advance. Keep cursor moves

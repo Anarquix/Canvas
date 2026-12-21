@@ -184,7 +184,7 @@ public class GlyphCompiler {
         for (int row = 0; row < lineCount; row++) {
             final List<Emit> emits = lines.get(row);
             emits.sort(Comparator.comparingLong(emission -> emission.order));
-            rendered.add(this.line(row, width, emits, frame.hits(), hitPayloads));
+            rendered.add(this.line(row, width, emits, frame.hits(), hitPayloads, lineCount * ROW + frame.inputs().size() * 50));
         }
 
         for (final var input : frame.inputs()) {
@@ -313,7 +313,8 @@ public class GlyphCompiler {
         final int width,
         final List<Emit> emits,
         final List<PaintedFrame.Hit> hits,
-        final String[] payloads
+        final String[] payloads,
+        final int height
     ) {
         final LineBuilder output = new LineBuilder();
         final Style base = glyphStyle(this.atlas.spriteFont(0));
@@ -341,7 +342,7 @@ public class GlyphCompiler {
                 end++;
             }
             final int id = owner[start];
-            final Style style = id < 0 ? base : this.hitStyle(base, hits.get(id), payloads[id]);
+            final Style style = id < 0 ? base : this.hitStyle(base, hits.get(id), payloads[id], width, height);
             output.append(this.atlas.space(end - start), style);
             start = end;
         }
@@ -393,10 +394,14 @@ public class GlyphCompiler {
         return output.build();
     }
 
-    private Style hitStyle(final Style base, final PaintedFrame.Hit hit, final String payload) {
+    private Style hitStyle(final Style base, final PaintedFrame.Hit hit, final String payload, final int width, final int height) {
         final Style.Builder style = base.toBuilder()
             .clickEvent(ClickEvent.custom(RenderedDialog.ACTION, BinaryTagHolder.binaryTagHolder(payload)));
-        if (hit.tooltip() != null) {
+        // Anarquix: as zonas que se carregam acendem com o rato por cima (a marca vai na dica, ver HoverFrame).
+        final Component mark = hit.onClick() == CanvasHooks.NOTHING ? null : HoverFrame.mark(hit.rect(), width, height);
+        if (mark != null) {
+            style.hoverEvent(HoverFrame.tooltip(hit.tooltip(), mark));
+        } else if (hit.tooltip() != null) {
             style.hoverEvent(HoverEvent.showText(hit.tooltip()));
         }
         return style.build();

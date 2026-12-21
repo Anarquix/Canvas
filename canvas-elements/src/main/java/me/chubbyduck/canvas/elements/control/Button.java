@@ -94,7 +94,7 @@ public class Button extends Node {
             || !(label instanceof net.kyori.adventure.text.TextComponent t)) {
             return label;
         }
-        return me.chubbyduck.canvas.core.atlas.DisplayFont.text(t.content(), t.color());
+        return me.chubbyduck.canvas.core.atlas.DisplayFont.text(t.content().toUpperCase(java.util.Locale.ROOT), t.color());
     }
 
     private NineSlice effectiveSkin() {

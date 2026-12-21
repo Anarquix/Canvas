@@ -208,6 +208,9 @@ class SessionImpl implements Session {
         }
         final Runnable handler = compiled.handlers().get(action);
         if (handler != null) {
+            if (handler != me.chubbyduck.canvas.core.dialog.CanvasHooks.NOTHING) {
+                me.chubbyduck.canvas.core.dialog.CanvasHooks.clicked(this.viewer);
+            }
             try {
                 handler.run();
             } catch (final RuntimeException exception) {

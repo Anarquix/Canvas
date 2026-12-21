@@ -8,7 +8,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public record PackOptions(int minFormat, int maxFormat, String description, boolean hideFocusOutline) {
 
-    public static final PackOptions DEFAULT = new PackOptions(63, 97, "Canvas UI", true);
+    public static final PackOptions DEFAULT = new PackOptions(63, 104, "Canvas UI", true);
 
     public PackOptions withHideFocusOutline(final boolean hide) {
         return new PackOptions(this.minFormat, this.maxFormat, this.description, hide);

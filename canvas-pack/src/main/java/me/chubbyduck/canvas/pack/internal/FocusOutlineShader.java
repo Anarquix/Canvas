@@ -49,7 +49,7 @@ public final class FocusOutlineShader {
         // 1.21.11, 26.1 and 26.2 share one gui.fsh
         new Variant(75, 88, "canvas_focus_75", legacySource("330", false)),
         // 26.3: separate shader objects, explicit locations, TextureMat moved up
-        new Variant(97, 97, "canvas_focus_97", SOURCE_26_3)
+        new Variant(97, 104, "canvas_focus_97", SOURCE_26_3)
     );
 
     private FocusOutlineShader() {
@@ -94,7 +94,14 @@ public final class FocusOutlineShader {
                 .append("], \"min_format\": ").append(variant.minFormat())
                 .append(", \"max_format\": ").append(variant.maxFormat())
                 .append(", \"directory\": \"").append(variant.directory()).append("\"}")
-                .append(i + 1 < VARIANTS.size() ? ",\n" : "\n");
+                .append(",\n");
+        }
+        for (int i = 0; i < HoverShader.VARIANTS.size(); i++) {
+            final HoverShader.Variant v = HoverShader.VARIANTS.get(i);
+            out.append("      {\"formats\": [").append(v.minFormat()).append(", ").append(v.maxFormat())
+                .append("], \"min_format\": ").append(v.minFormat()).append(", \"max_format\": ").append(v.maxFormat())
+                .append(", \"directory\": \"").append(v.directory()).append("\"}")
+                .append(i + 1 < HoverShader.VARIANTS.size() ? ",\n" : "\n");
         }
         return out.append("    ]\n  }\n").toString();
     }

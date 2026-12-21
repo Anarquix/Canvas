@@ -60,7 +60,7 @@ public class NativeDialogParts {
 
 
     public RenderedDialog.Button exitButton() {
-        return new RenderedDialog.Button(Component.translatable("gui.done"), null, 150, this.closePayload());
+        return new RenderedDialog.Button(Component.empty(), null, 1, this.closePayload());
     }
 
     public CompiledDialog finish(
