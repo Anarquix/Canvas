@@ -107,6 +107,11 @@ public class SessionManager implements CanvasPlatform {
         TextMetrics.registerWidth(font, codepoint, width);
     }
 
+    @Override
+    public void registerFontReach(final Key font, final int pixels) {
+        TextMetrics.registerReach(font, pixels);
+    }
+
     private StateStore store(final Canvas canvas, final UUID id, final boolean fresh) {
         synchronized (this.retained) {
             final Map<UUID, StateStore> stores = this.retained.computeIfAbsent(canvas, unused -> new ConcurrentHashMap<>());

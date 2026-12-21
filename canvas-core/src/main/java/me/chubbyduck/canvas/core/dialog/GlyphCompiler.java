@@ -296,7 +296,9 @@ public class GlyphCompiler {
             advance += this.atlas.textAdvance(operation.style().font(), codepoint, operation.bold());
             i += Character.charCount(codepoint);
         }
-        final int bottomRow = Math.min(lineCount - 1, verticalOffset + TEXT_HEIGHT > ROW ? row + 1 : row);
+        final int reach = nativeFont ? TextMetrics.reach(operation.style().font()) : 0;
+        final int bottomRow = Math.min(lineCount - 1, reach > ROW ? row + (reach - 1) / ROW
+            : verticalOffset + TEXT_HEIGHT > ROW ? row + 1 : row);
         final Emit emission = Emit.text(operation.x(), row, bottomRow, verticalOffset, operation.order(), text, operation.style(), advance);
         emission.nativeFont = nativeFont;
         emission.halfPixelPadding = operation.bold() ? TextMetrics.boldHalfPixelPadding(operation.style().font(), text) : 0;

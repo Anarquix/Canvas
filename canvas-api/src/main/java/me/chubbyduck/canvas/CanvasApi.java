@@ -31,4 +31,9 @@ public interface CanvasApi {
         CanvasApi.getPlatform().registerFontWidth(font, codepoint, width);
     }
 
+    /** Anarquix: a custom font draws down to this many pixels below its line's top (taller than a 9 px line). */
+    static void registerFontReach(final Key font, final int pixels) {
+        CanvasApi.getPlatform().registerFontReach(font, pixels);
+    }
+
 }

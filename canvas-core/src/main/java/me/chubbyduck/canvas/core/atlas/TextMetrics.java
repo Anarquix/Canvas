@@ -21,6 +21,19 @@ public final class TextMetrics {
     public static final Key DEFAULT_FONT = Key.key("minecraft", "default");
     public static final int UNKNOWN_ADVANCE = 5;
     private static final Map<Key, Map<Integer, Integer>> CUSTOM_ADVANCES = new ConcurrentHashMap<>();
+    private static final Map<Key, Integer> CUSTOM_REACH = new ConcurrentHashMap<>();
+
+    /**
+     * Anarquix: how far below the top of its line a custom font draws (in pixels). Glyphs taller than a line (9 px)
+     * make the compiler move later pieces under them onto their line, so nothing painted before them covers them.
+     */
+    public static void registerReach(final Key font, final int pixels) {
+        CUSTOM_REACH.put(font, pixels);
+    }
+
+    public static int reach(final @Nullable Key font) {
+        return font == null ? 0 : CUSTOM_REACH.getOrDefault(font, 0);
+    }
     private static final int FIRST = 0x20;
     private static final int LAST = 0x7E;
     private TextMetrics() {

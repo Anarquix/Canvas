@@ -15,6 +15,7 @@ Ramo `anarquix-1.21.10` (o `main` acompanha o original). O que muda em relação
   texto em português (ç, á, õ) caía na fonte normal, presa à grelha de 9 px, e desalinhava;
 - skin `anarquix` (`AnarquixSkins`) para os temas cujo id começa por "anarquix": cantos arredondados, contorno fino,
   relevo de píxel, cantos em escada (design «Minecraft arrumado»). Os outros temas ficam com o OreUI;
+- `CanvasApi.registerFontReach(font, px)`: fontes próprias mais altas que uma linha (ícones de 16 px, títulos) dizem até onde descem, e o compilador põe por baixo delas o que as linhas seguintes pintam (antes tapava-as);
 - `Panel.Builder.style(Panel.Style)` (coluna, cartão, cartão atual/próximo/apagado, poço, etiquetas) e
   `Button.Builder.danger(true)` (botão vermelho).
 

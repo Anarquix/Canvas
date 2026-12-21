@@ -36,6 +36,8 @@ public interface CanvasPlatform {
 
     void registerFontWidth(final @Nullable Key font, final int codepoint, final int width);
 
+    void registerFontReach(Key font, int pixels);
+
     final class Holder {
 
         private static volatile @Nullable CanvasPlatform instance;
