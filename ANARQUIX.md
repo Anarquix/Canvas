@@ -10,7 +10,9 @@ Ramo `anarquix-1.21.10` (o `main` acompanha o original). O que muda em relação
 - `AssetRegistrar`: `_ ->` (Java 22+) passa a `ignored ->`;
 - `plugin.yml` (canvas-paper e kitchensink): `api-version: '1.21.10'`;
 - `config.yml`: `metrics: false` por omissão;
-- `gradle.properties`: `org.gradle.parallel=false` (pouca RAM no servidor).
+- `gradle.properties`: `org.gradle.parallel=false` (pouca RAM no servidor);
+- letras com acento (`AccentedFont`, tabela do `accented.png` do jogo) nas fontes de texto da Canvas: sem isto o
+  texto em português (ç, á, õ) caía na fonte normal, presa à grelha de 9 px, e desalinhava.
 
 Compilar (precisa de JDK 21+): `./gradlew :canvas-paper:shadowJar` → `canvas-paper/build/libs/Canvas-*.jar`.
 Nos plugins Anarquix (Maven): JitPack, `com.github.Anarquix.Canvas:canvas-paper:<tag>` (scope `provided`), e

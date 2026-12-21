@@ -46,8 +46,13 @@ public final class TextMetrics {
      * Whether the codepoint is printable ASCII, which Canvas's offset text fonts can draw.
      */
     public static boolean isSupported(final int codepoint) {
-        return codepoint >= FIRST && codepoint <= LAST;
+        return codepoint >= FIRST && codepoint <= LAST || ACCENTED.contains(codepoint);
     }
+
+    /** Anarquix: as letras com acento (ver {@link AccentedFont}) também estão nas fontes da Canvas. */
+    private static final java.util.Set<Integer> ACCENTED = AccentedFont.ROWS.stream()
+        .flatMapToInt(String::codePoints).filter(cp -> cp != 0).boxed()
+        .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     /**
      * Preserves Unicode text, including supplementary code points.

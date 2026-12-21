@@ -66,7 +66,10 @@ public final class PackWriter {
             }
             files.put(font("r" + dy), utf8(sprites.append("]}").toString()));
             files.put(font("t" + dy), utf8("{\"providers\":[" + space(textSpaces) + ","
-                + bitmap(VANILLA_ASCII, TEXT_HEIGHT, BASELINE - dy, ASCII_ROWS) + "]}"));
+                + bitmap(VANILLA_ASCII, TEXT_HEIGHT, BASELINE - dy, ASCII_ROWS) + ","
+                // Anarquix: letras com acento (português) com o mesmo deslocamento que o ASCII
+                + bitmap(me.chubbyduck.canvas.core.atlas.AccentedFont.FILE, me.chubbyduck.canvas.core.atlas.AccentedFont.HEIGHT,
+                    me.chubbyduck.canvas.core.atlas.AccentedFont.ASCENT - dy, me.chubbyduck.canvas.core.atlas.AccentedFont.ROWS) + "]}"));
         }
 
         if (!options.hideFocusOutline()) {
