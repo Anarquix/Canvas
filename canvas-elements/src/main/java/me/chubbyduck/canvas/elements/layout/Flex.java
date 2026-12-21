@@ -155,6 +155,23 @@ public class Flex extends Node {
             final float grow = node.width().isFill() ? Math.max(1, node.grow()) : node.grow();
             sizes.add(line.get(i).measure((int) Math.floor(remaining * grow / totalGrow)));
         }
+        // Anarquix: when the fixed children don't fit, they shrink when arranged and their text wraps to more lines;
+        // measure them at the shrunk width, or the row reserves one line and the extra lines draw over the next row.
+        if (totalGrow == 0 && fixed > space) {
+            final int[] main = new int[line.size()];
+            final int[] floors = new int[line.size()];
+            for (int i = 0; i < line.size(); i++) {
+                main[i] = line.get(i).node().basis() >= 0 ? line.get(i).node().basis() : sizes.get(i).width();
+                floors[i] = Math.min(line.get(i).node().minWidth(), main[i]);
+            }
+            this.shrinkLine(line, main, floors, fixed - space);
+            for (int i = 0; i < line.size(); i++) {
+                if (main[i] < sizes.get(i).width()) {
+                    final Size shrunk = line.get(i).measure(main[i]);
+                    sizes.set(i, new Size(Math.min(shrunk.width(), main[i]), shrunk.height()));
+                }
+            }
+        }
         return sizes;
     }
 
@@ -299,9 +316,11 @@ public class Flex extends Node {
         if (row) {
             for (int i = 0; i < count; i++) {
                 final Node node = line.get(i).node();
+                // Anarquix: never taller than the line (text that still doesn't fit ends in "…" instead of
+                // drawing over the next row).
                 cross[i] = this.stretches(node, node.height())
                     ? lineCross
-                    : line.get(i).measure(main[i]).height();
+                    : Math.min(lineCross, line.get(i).measure(main[i]).height());
             }
         }
 

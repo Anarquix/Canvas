@@ -154,7 +154,17 @@ public class Text extends Node {
     @Override
     protected void paint(final PaintContext context) {
         final Rect rect = context.rect();
-        final List<Component> lines = this.lines(this.styled(this.themeColor(context.theme())), Math.max(1, rect.width()));
+        List<Component> lines = this.lines(this.styled(this.themeColor(context.theme())), Math.max(1, rect.width()));
+        // Anarquix: a row that shrank this text after measuring it gives it fewer lines than it now wraps to; keep the
+        // lines that fit and end the last one with "…" instead of drawing over whatever is below.
+        final int room = StyledText.hasObjects(this.content) ? rect.height() - LINE_HEIGHT + 1 : rect.height();
+        final int capacity = Math.max(1, (room + 1) / LINE_HEIGHT);
+        if (lines.size() > capacity) {
+            final List<Component> cut = StyledText.wrap(lines.get(capacity - 1), Math.max(1, rect.width() - 7));
+            final java.util.ArrayList<Component> kept = new java.util.ArrayList<>(lines.subList(0, capacity - 1));
+            kept.add(cut.get(0).append(Component.text("\u2026")));
+            lines = kept;
+        }
         // Text with objects moves down onto the 9px row grid (it reserved the room in measure),
         // so the objects sit exactly where the client draws them.
         final int top = StyledText.hasObjects(this.content)

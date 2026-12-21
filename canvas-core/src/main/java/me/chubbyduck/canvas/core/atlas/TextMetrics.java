@@ -63,8 +63,12 @@ public final class TextMetrics {
     }
 
     /** Anarquix: as letras com acento (ver {@link AccentedFont}) também estão nas fontes da Canvas. */
-    private static final java.util.Set<Integer> ACCENTED = AccentedFont.ROWS.stream()
-        .flatMapToInt(String::codePoints).filter(cp -> cp != 0).boxed()
+    private static final java.util.Set<Integer> ACCENTED = java.util.stream.Stream.of(AccentedFont.ROWS,
+            NonLatinFont.ROWS, NonLatinFont.ASCII_ROWS)
+        .flatMap(java.util.List::stream).flatMapToInt(String::codePoints)
+        // Só os que o jogo desenha com estas imagens (a largura vem da tabela do jogo).
+        .filter(cp -> cp != 0 && VanillaFontMetrics.value(DEFAULT_FONT, cp, 2) >= 0 && VanillaFontMetrics.value(DEFAULT_FONT, cp, 3) != 1)
+        .boxed()
         .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     /**
