@@ -128,6 +128,13 @@ public class Panel extends Node {
      * outline, 2px lip and rule line at the bottom.
      */
     private Insets frame() {
+        // Anarquix: the styled panels have no lip at the bottom, and the colored stripe takes 3 px more on the left.
+        if (this.style != Style.PANEL && this.headerHeight <= 0) {
+            return switch (this.style) {
+                case CARD_CURRENT, CARD_NEXT, CARD_RED, CARD_PURPLE -> Insets.of(2, 2, 2, 5);
+                default -> Insets.all(2);
+            };
+        }
         return Insets.of(this.headerHeight > 0 ? this.headerHeight : 2, 2, 4, 2);
     }
 
