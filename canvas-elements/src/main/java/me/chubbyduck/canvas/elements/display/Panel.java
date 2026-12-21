@@ -40,7 +40,10 @@ public class Panel extends Node {
     private static final NineSlice[] STYLE_SKINS = new NineSlice[Style.values().length];
 
     /** Anarquix: estilos de painel (no tema anarquix cada um tem o seu desenho; nos OreUI, painel ou poço). */
-    public enum Style { PANEL, CARD, CARD_DIM, CARD_CURRENT, CARD_NEXT, SLOT, TAG_GREEN, TAG_GOLD, TAG_AQUA, TAG_GREY, TAG_RED }
+    public enum Style {
+        PANEL, CARD, CARD_DIM, CARD_CURRENT, CARD_NEXT, CARD_RED, CARD_PURPLE, TOP_GOLD, TOP_GREEN, TOP_PURPLE, TOP_RED,
+        SLOT, TAG_GREEN, TAG_GOLD, TAG_AQUA, TAG_GREY, TAG_RED
+    }
 
     private Style style = Style.PANEL;
     private final @Nullable Component title;

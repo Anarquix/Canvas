@@ -32,6 +32,8 @@ public class Button extends Node {
     @SuppressWarnings("NullAway.Init")
     private static NineSlice dangerSkin;
     private final boolean danger;
+    private static final NineSlice[] VARIANT_SKINS = new NineSlice[Variant.values().length];
+    private final @Nullable Variant variant;
     private final @Nullable Component label;
     private final @Nullable Sprite icon;
     private final Runnable onClick;
@@ -53,6 +55,7 @@ public class Button extends Node {
         this.tooltip = builder.tooltip;
         this.minWidth = builder.minWidth;
         this.danger = builder.danger;
+        this.variant = builder.variant;
     }
 
     public static Builder builder() {
@@ -85,6 +88,42 @@ public class Button extends Node {
         return selected ? Component.text("> ").append(label).append(Component.text(" <")) : label;
     }
 
+    /** Anarquix: no tema anarquix os rótulos simples vão em maiúsculas e negrito, como nos menus de referência. */
+    static Component shown(final Component label, final me.chubbyduck.canvas.asset.Theme theme) {
+        if (!me.chubbyduck.canvas.elements.skin.AnarquixSkins.applies(theme) || !label.children().isEmpty()
+            || !(label instanceof net.kyori.adventure.text.TextComponent t)) {
+            return label;
+        }
+        return Component.text(t.content().toUpperCase(java.util.Locale.ROOT)).style(t.style())
+            .decoration(net.kyori.adventure.text.format.TextDecoration.BOLD, true);
+    }
+
+    private NineSlice effectiveSkin() {
+        if (this.disabled) {
+            return disabledSkin;
+        }
+        if (this.variant != null && VARIANT_SKINS[this.variant.ordinal()] != null) {
+            return VARIANT_SKINS[this.variant.ordinal()];
+        }
+        if (this.danger) {
+            return dangerSkin;
+        }
+        return this.selected ? selectedSkin : normalSkin;
+    }
+
+    private int effectiveTextColor(final PaintContext context) {
+        if (this.disabled) {
+            return context.theme().palette().textDisabled();
+        }
+        if (this.variant == Variant.LIGHT) {
+            return 0xFF2A2A2A;
+        }
+        if (this.variant != null || this.danger) {
+            return 0xFFFFFFFF;
+        }
+        return textColor(context, this.selected, false);
+    }
+
     private static void nothing() {
     }
 
@@ -94,6 +133,9 @@ public class Button extends Node {
         selectedSkin = assets.registerNineSlice(Key.key("canvas", "button/selected"), OreSkins.button(Variant.SELECTED));
         disabledSkin = assets.registerNineSlice(Key.key("canvas", "button/disabled"), OreSkins.button(Variant.DISABLED));
         dangerSkin = assets.registerNineSlice(Key.key("canvas", "button/danger"), OreSkins.button(Variant.DANGER));
+        for (final Variant v : new Variant[]{Variant.PURPLE, Variant.LIGHT, Variant.TAB_ACTIVE}) {
+            VARIANT_SKINS[v.ordinal()] = assets.registerNineSlice(Key.key("canvas", "button/" + v.name().toLowerCase(java.util.Locale.ROOT)), OreSkins.button(v));
+        }
     }
 
     @Override
@@ -103,7 +145,7 @@ public class Button extends Node {
             content += context.spriteSize(this.icon).width();
         }
         if (this.label != null) {
-            content += (content > 0 ? 4 : 0) + context.textWidth(this.label);
+            content += (content > 0 ? 4 : 0) + context.textWidth(shown(this.label, context.theme()));
         }
         final int width = Math.max(this.minWidth, Math.max(20, content + 2 * PADDING));
         return new Size(width, context.theme().metrics().buttonHeight());
@@ -112,10 +154,11 @@ public class Button extends Node {
     @Override
     protected void paint(final PaintContext context) {
         final Rect rect = context.rect();
-        context.nineSlice(this.danger && !this.disabled ? dangerSkin : skin(this.selected, this.disabled), rect);
+        context.nineSlice(this.effectiveSkin(), rect);
+        final @Nullable Component shownLabel = this.label == null ? null : shown(this.label, context.theme());
 
         final int iconWidth = this.icon == null ? 0 : context.spriteSize(this.icon).width();
-        final int textWidth = this.label == null ? 0 : context.textWidth(this.label);
+        final int textWidth = shownLabel == null ? 0 : context.textWidth(shownLabel);
         final int content = iconWidth + textWidth + (iconWidth > 0 && textWidth > 0 ? 4 : 0);
         int x = rect.x() + (rect.width() - content) / 2;
         // Center on the face: inside the outline and above the 2px lip.
@@ -124,9 +167,8 @@ public class Button extends Node {
             context.sprite(this.icon, x, rect.y() + OreSkins.buttonContentY(rect.height(), size.height()));
             x += iconWidth + (textWidth > 0 ? 4 : 0);
         }
-        if (this.label != null) {
-            context.text(this.label, x, rect.y() + OreSkins.buttonContentY(rect.height(), 8),
-                this.danger && !this.disabled ? 0xFFFFFFFF : textColor(context, this.selected, this.disabled));
+        if (shownLabel != null) {
+            context.text(shownLabel, x, rect.y() + OreSkins.buttonContentY(rect.height(), 8), this.effectiveTextColor(context));
         }
         if (!this.disabled) {
             context.hit(rect, this.onClick, this.tooltip);
@@ -152,6 +194,13 @@ public class Button extends Node {
         private @Nullable Component tooltip;
         private int minWidth;
         private boolean danger;
+        private @Nullable Variant variant;
+
+        /** Anarquix: cor do botão (PURPLE, LIGHT, TAB_ACTIVE...). */
+        public Builder variant(final @Nullable Variant variant) {
+            this.variant = variant;
+            return this;
+        }
 
         /** Anarquix: botão vermelho (fechar, apagar, sair). */
         public Builder danger(final boolean danger) {

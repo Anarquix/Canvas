@@ -53,6 +53,7 @@ public class Tabs<T> extends Composite {
             list.add(Button.builder()
                 .label(this.label.apply(tab))
                 .selected(Objects.equals(tab, current))
+                .variant(Objects.equals(tab, current) ? me.chubbyduck.canvas.elements.skin.Variant.TAB_ACTIVE : null)
                 .minWidth(this.buttonWidth)
                 .onClick(() -> this.value.set(tab))
                 .build());

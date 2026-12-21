@@ -40,6 +40,10 @@ public final class OreSkins {
                     .fill(1, 3, 3, 1, palette.accentEdge())
                     .fill(1, 4, 3, 2, palette.accentShade())
                     .outline(palette.outline());
+                case TAB_ACTIVE, PURPLE, LIGHT -> pixels.fill(palette.accent())
+                    .fill(1, 1, 3, 1, palette.accentHighlight())
+                    .fill(1, 4, 3, 2, palette.accentShade())
+                    .outline(palette.outline());
                 case DANGER -> pixels.fill(0xFFB83A3A)
                     .fill(1, 1, 3, 1, 0xFFE06464)
                     .fill(1, 4, 3, 2, 0xFF7E2222)
