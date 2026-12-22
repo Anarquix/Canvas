@@ -21,7 +21,7 @@ public class Canvas {
     /**
      * Widest canvas in GUI pixels: a 400px screen minus the dialog's 20px scroll area and 9px padding.
      */
-    public static final int MAX_WIDTH = 440; // Anarquix: 480 px (escala 4 em 1080p) menos a barra e as margens
+    public static final int MAX_WIDTH = 1000; // Anarquix: o que cabe na marca do realce e num corpo de diálogo (1024)
 
     private final NodeLike root;
     private Component title = Component.empty();
