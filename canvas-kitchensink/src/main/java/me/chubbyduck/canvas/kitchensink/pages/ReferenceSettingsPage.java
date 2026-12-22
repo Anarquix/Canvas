@@ -38,7 +38,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public class ReferenceSettingsPage implements NodeLike {
 
-    public static final int WIDTH = Canvas.MAX_WIDTH;
+    public static final int WIDTH = 440;
 
     /**
      * Minimum height: the tallest tab's (Interface) natural height, so every tab opens the same size and the sidebar
