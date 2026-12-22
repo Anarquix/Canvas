@@ -11,6 +11,18 @@ public final class CanvasHooks {
     /** Clique de uma zona que só mostra uma dica: não faz som nem acende. */
     public static final Runnable NOTHING = () -> { };
 
+    private static volatile java.util.function.UnaryOperator<net.kyori.adventure.text.Component> buttonTip = label -> null;
+
+    /** A dica de um botão que não tem nenhuma, a partir do rótulo ({@code null} = sem texto). */
+    public static void buttonTip(final java.util.function.UnaryOperator<net.kyori.adventure.text.Component> maker) {
+        buttonTip = maker;
+    }
+
+    public static net.kyori.adventure.text.@org.jspecify.annotations.Nullable Component tipFor(
+        final net.kyori.adventure.text.@org.jspecify.annotations.Nullable Component label) {
+        return label == null ? null : buttonTip.apply(label);
+    }
+
     private static volatile Consumer<Audience> clicked = viewer -> { };
 
     private CanvasHooks() {

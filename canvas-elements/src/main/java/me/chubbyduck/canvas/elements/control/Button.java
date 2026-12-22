@@ -170,7 +170,8 @@ public class Button extends Node {
             context.text(shownLabel, x, rect.y() + OreSkins.buttonContentY(rect.height(), 8), this.effectiveTextColor(context));
         }
         if (!this.disabled) {
-            context.hit(rect, this.onClick, this.tooltip);
+            context.hit(rect, this.onClick, this.tooltip != null ? this.tooltip
+                : me.chubbyduck.canvas.core.dialog.CanvasHooks.tipFor(this.label));
         }
     }
 
